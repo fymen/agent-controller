@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "mode": "offline",
+  "source": {
+    "repository": "fymen/play-with-nixOS",
+    "commit": "63880d9c1d3d1feaca1e78394267d253bb081654",
+    "blobs": {
+      "scripts/issue_lifecycle.py": "e85e818b6dfda3e3eb5fed44fd7a37682791d721",
+      "scripts/issue_implementation.py": "beab26b131778ff619dc7331ad859163b1eaebfe",
+      "scripts/maintenance_gate.py": "4153998904207ddcfe7ec5c29f77b12f438c1d11",
+      "scripts/issue_worker.py": "9aa47bfe93f06223c0eba04bfdf35838e41e0c42",
+      "scripts/github_broker.py": "03ce5ab4de06b3ce5de5a0d835067063b176fdee",
+      "scripts/review_runner.py": "848a49400d403155d53ac539bec06d9734fa68ea",
+      "docs/decisions/0014-agent-identities.org": "440fbcdfac25f96c42303097148c2fe0221e3583"
+    }
+  },
+  "projects": {
+    "agent-controller": 1511535415,
+    "nixos-workstations": 1511535466,
+    "nixos-servers": 1511535511
+  },
+  "limits": {
+    "timezone": "Asia/Shanghai",
+    "issuesPerDay": 10,
+    "draftsPerDay": 10,
+    "pendingDrafts": 5,
+    "mergesPerDay": 5,
+    "proposalsPerWeek": 3
+  }
+}

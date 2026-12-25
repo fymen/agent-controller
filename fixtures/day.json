@@ -1,0 +1,123 @@
+[
+  {
+    "repo": 1511535466,
+    "delivery": 1,
+    "number": 12,
+    "type": "issue",
+    "actor": "owner",
+    "priority": "high",
+    "intent": "plan",
+    "expected": "plan"
+  },
+  {
+    "repo": 1511535466,
+    "delivery": 1,
+    "number": 12,
+    "type": "issue",
+    "actor": "owner",
+    "priority": "high",
+    "intent": "plan",
+    "expected": "duplicate"
+  },
+  {
+    "repo": 1511535511,
+    "delivery": 1,
+    "number": 12,
+    "type": "issue",
+    "actor": "owner",
+    "priority": "normal",
+    "intent": "implement",
+    "expected": "defer"
+  },
+  {
+    "repo": 1511535511,
+    "delivery": 2,
+    "number": 12,
+    "type": "issue",
+    "actor": "owner",
+    "priority": "normal",
+    "intent": "implement",
+    "source": "daily",
+    "expected": "assess"
+  },
+  {
+    "repo": 1511535511,
+    "delivery": 3,
+    "number": 12,
+    "type": "issue",
+    "actor": "owner",
+    "priority": "high",
+    "intent": "implement",
+    "expected": "assess"
+  },
+  {
+    "repo": 1511535466,
+    "delivery": 4,
+    "number": 19,
+    "type": "issue",
+    "actor": "owner",
+    "paused": true,
+    "priority": "high",
+    "intent": "implement",
+    "expected": "paused"
+  },
+  {
+    "repo": 1511535415,
+    "delivery": 5,
+    "number": 20,
+    "type": "issue",
+    "actor": "app",
+    "priority": "high",
+    "intent": "plan",
+    "expected": "ignore_actor"
+  },
+  {
+    "repo": 1,
+    "delivery": 6,
+    "number": 12,
+    "type": "issue",
+    "actor": "owner",
+    "priority": "high",
+    "intent": "implement",
+    "expected": "unknown_project"
+  },
+  {
+    "repo": 1511535415,
+    "delivery": 7,
+    "number": 41,
+    "type": "l5_comment",
+    "actor": "owner",
+    "edited": false,
+    "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "base": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "comment": "/agent approve-l5 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "ci": false,
+    "expected": "wait_ci"
+  },
+  {
+    "repo": 1511535415,
+    "delivery": 8,
+    "number": 41,
+    "type": "l5_comment",
+    "actor": "owner",
+    "edited": false,
+    "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "base": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "comment": "/agent approve-l5 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "ci": true,
+    "expected": "manual_review"
+  },
+  {
+    "repo": 1511535415,
+    "delivery": 9,
+    "number": 41,
+    "type": "l5_comment",
+    "actor": "owner",
+    "edited": false,
+    "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "base": "cccccccccccccccccccccccccccccccccccccccc",
+    "comment": "/agent approve-l5 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "ci": true,
+    "expected": "stale_or_invalid"
+  }
+]

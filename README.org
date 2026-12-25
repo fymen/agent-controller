@@ -1,0 +1,31 @@
+#+title: agent-controller · 多项目控制器
+
+当前版本用合成样例回放 GitHub 事件。它只打印判定，不读取 GitHub 登录状态，不处理生产队列，不启动模型，也不写入生产账本。
+[[https://github.com/fymen/play-with-nixOS][原仓库]]继续管理生产，参考版本为 =63880d9c1d3d1feaca1e78394267d253bb081654= 。
+
+* 离线运行
+
+在仓库根目录使用 Python 3.11 及以上版本和 GNU Make，无需安装第三方依赖。
+
+#+begin_src sh
+make check
+make replay
+# 可选。用本地旧仓库的固定 Git 对象校验来源。
+make compare SOURCE=../play-with-nixOS
+#+end_src
+
+[[file:migration/baseline.json][基线]]记录三项目数字 ID、旧控制器关键文件版本和现有配额。项目清单只用于离线路由。
+[[file:fixtures/day.json][单日样例]]使用虚构 Issue、事件和提交摘要，预期结果由测试逐条核对。回放从空内存开始，同一仓库中同一编号只计一次 Issue 名额。不同仓库中的相同编号独立计数。
+
+* 当前覆盖
+
+| 类型 | 可验证行为 |
+|------+------------|
+| Issue | 项目隔离、身份过滤、优先级、暂停、重试与每日额度 |
+| L5 PR 评论 | 精确 head/base、作者、编辑状态、等待 CI、人工复核 |
+| 重复事件 | 同一仓库的同一事件只回放一次 |
+
+=manual_review= 仅表示模拟评论与样例匹配。没有真实身份核对或合并能力。草稿和合并额度仅作为未来迁移约束保存。
+完整评论语法、独立 Reviewer、App 服务、跨日持久化、成本预警与发布验收仍由旧系统负责。
+
+迁移次序和回退见 [[file:docs/decisions/0001-shadow-mode.org][ADR 0001]]。
