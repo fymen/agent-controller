@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily local candidate checks outside the production queue
+
+[Timer]
+OnCalendar=*-*-* 09:35:00 Asia/Shanghai
+Persistent=true
+AccuracySec=5min
+
+[Install]
+WantedBy=timers.target
