@@ -18,7 +18,7 @@ def inspect_comment(event):
     if event.get("edited") is not False:
         return "ignore_edit"
     head, base = event.get("head"), event.get("base")
-    if not all(isinstance(s, str) and re.fullmatch("[a-f0-9]{40}", s) for s in (head, base)):
+    if head == base or not all(isinstance(s, str) and re.fullmatch("[a-f0-9]{40}", s) for s in (head, base)):
         return "stale_or_invalid"
     if event.get("comment") != f"/agent approve-l5 {head} {base}":
         return "stale_or_invalid"
@@ -55,6 +55,8 @@ class Day:
             return "paused"
         if event.get("type") == "l5_comment":
             return inspect_comment(event)
+        if self.projects[repo] == "agent-controller":
+            return "manual_review"
         if event.get("type") != "issue" or event.get("intent") not in ("plan", "implement"):
             return "invalid_event"
         source = event.get("source", "webhook")

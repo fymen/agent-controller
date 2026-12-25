@@ -33,6 +33,11 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(self.day.decide(dict(other, delivery=100)), "assess")
         self.assertEqual(len(self.day.issues), 2)
 
+    def test_controller_cannot_dispatch_itself(self):
+        record = dict(self.rows[0], repo=self.manifest["projects"]["agent-controller"])
+        self.assertEqual(self.day.decide(record), "manual_review")
+        self.assertFalse(self.day.issues)
+
     def test_missing_or_untrusted_identity(self):
         for patch in ({"repo": 0}, {"repo": True}, {"number": -1}, {"delivery": None}):
             self.assertEqual(self.day.decide(dict(self.rows[0], **patch)), "invalid_event")

@@ -1,0 +1,17 @@
+[Unit]
+Description=Read-only local NixOS migration observation
+ConditionPathExists=%h/.local/state/symphony-local/observer/bin/symphony-observe
+ConditionPathExists=!%h/.local/state/symphony-local/paused
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/state/symphony-local/observer/bin/symphony-observe --projects %h/codes --state %h/.local/state/symphony-local --upstream
+Environment=GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+Environment=PATH=/run/current-system/sw/bin:/usr/bin:/bin
+Environment="NIX_CONFIG=accept-flake-config = false"
+UnsetEnvironment=GITHUB_TOKEN GH_TOKEN OPENAI_API_KEY CODEX_HOME SSH_AUTH_SOCK CACHIX_AUTH_TOKEN
+TimeoutStartSec=15min
+Nice=10
+NoNewPrivileges=yes
+UMask=0077
+LimitCORE=0
